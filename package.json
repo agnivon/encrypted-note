@@ -28,7 +28,7 @@
     "framer-motion": "^10.18.0",
     "immer-reducer": "^0.7.13",
     "lucide-react": "^0.477.0",
-    "next": "15.1.11",
+    "next": "15.5.14",
     "next-themes": "^0.2.1",
     "prisma": "5.8.0",
     "react": "^19.0.0",
@@ -56,5 +56,6 @@
     "tailwindcss": "^4.0.9",
     "ts-node": "^10.9.2",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
 }
