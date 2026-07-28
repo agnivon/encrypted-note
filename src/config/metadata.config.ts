@@ -3,7 +3,20 @@ import { Metadata } from "next";
 const title = "Encrypted Note";
 const description = "Secure note storage";
 
+const getSiteUrl = (): string => {
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+    return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  }
+  if (process.env.VERCEL_URL) {
+    return `https://${process.env.VERCEL_URL}`;
+  }
+  return process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
+};
+
+const siteUrl = getSiteUrl();
+
 export const siteMetadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: title,
   description: description,
   generator: title,
@@ -27,7 +40,7 @@ export const siteMetadata: Metadata = {
     "locked notes",
     "note encryption",
   ],
-  authors: [{ name: "Agnivo Neogi", url: "https://agnivon.com" }],
+  authors: [{ name: "Agnivo Neogi", url: siteUrl }],
   creator: "Agnivo Neogi",
   publisher: "Agnivo Neogi",
   formatDetection: {
@@ -38,7 +51,7 @@ export const siteMetadata: Metadata = {
   openGraph: {
     title: title,
     description: description,
-    url: process.env.VERCEL_PRODUCTION_URL,
+    url: siteUrl,
     siteName: title,
     locale: "en_US",
     type: "website",
